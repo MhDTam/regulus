@@ -179,6 +179,7 @@ API may change between minor versions.
 ### Fixed
 
 Quickstart now leads with the offline ADK demo plus `audit verify`, and `regulus init` materialises a complete Gradle wrapper (scripts, jar and properties) so the scaffold runs with only JDK 21 — no local Gradle or wrapper copy needed (#339).
+- `PolicyEnforcer.enforceAny` reports a policy name that is not registered as an `UNKNOWN_POLICY` violation, like `enforce`, and a call without any names as `NO_POLICIES`, instead of denying with an empty list of violations (#345).
 - The A2A server and streaming controllers report task status with `Locale.ROOT`, so a server on a Turkish-locale JVM sends `running`, `pending` and `failed` instead of `runnıng`, `pendıng` and `faıled` (#344).
 - Quickstart `build` now succeeds on machines without Docker: `AuditVerifyDatabaseTest` is skipped when Docker is unavailable via `@Testcontainers(disabledWithoutDocker = true)`, and still runs in CI where Docker is present (#338).
 - `LlmRouter` with the `ROUND_ROBIN` strategy no longer throws `ArrayIndexOutOfBoundsException` once its call counter wraps past `Integer.MAX_VALUE` (#292).
